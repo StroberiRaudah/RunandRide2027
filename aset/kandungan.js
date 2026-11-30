@@ -3,7 +3,8 @@
  * Every section of the 2026 website is here, so both designs carry the same content.
  * Each page themes it with CSS variables: --rr-a (accent 1), --rr-b (accent 2), --rr-ink, --rr-muted,
  * --rr-line, --rr-head (heading font), --rr-radius.
- * Dates for 2027 are examples ("contoh"); everything else comes from runandride.perkeso.gov.my (2026).
+ * Dates, categories and fees are 2027 (official programme slides, 30 Nov 2026); kit, prizes, gallery,
+ * sponsors and the stage programme still come from runandride.perkeso.gov.my (2026).
  */
 (function () {
   const A = (window.RR_BASE || '') + 'aset/';
@@ -15,14 +16,26 @@
     phone: '1-300-22-8000',
     email: 'runnride@perkeso.gov.my',
 
+    // Programme 2027 (from the official 2027 programme slides)
     info: {
-      flag: { tarikh: '16 Mei 2027 (Ahad)', masa: '7.00 pagi', lokasi: 'Dataran Wawasan, W.P. Putrajaya',
+      flag: { tarikh: '18 April 2027 (Ahad)', masa: '4.00 pagi – 7.30 pagi (ikut kategori)', lokasi: 'Dataran Wawasan, W.P. Putrajaya',
         map: 'https://www.google.com/maps?q=Dataran%20Wawasan%20Putrajaya&output=embed',
         link: 'https://www.google.com/maps/search/?api=1&query=Dataran+Wawasan+Putrajaya' },
-      kit: { tarikh: '13 – 15 Mei 2027 (Khamis hingga Sabtu)', masa: '10.00 pagi – 5.00 petang', lokasi: 'Ruang Legar, Tingkat 1, Menara PERKESO Putrajaya, W.P. Putrajaya',
+      kit: { tarikh: '15 – 17 April 2027 (Khamis hingga Sabtu)', masa: '10.00 pagi – 4.00 petang', lokasi: 'Aras 1, Menara PERKESO Putrajaya, W.P. Putrajaya',
         map: 'https://www.google.com/maps?q=Menara%20PERKESO%20Putrajaya&output=embed',
         link: 'https://www.google.com/maps/search/?api=1&query=Menara+PERKESO+Putrajaya' },
+      hexagon: { tarikh: '17 April 2027 (Sabtu)', lokasi: 'Lobi Utama, Menara PERKESO Putrajaya',
+        link: 'https://www.google.com/maps/search/?api=1&query=Menara+PERKESO+Putrajaya' },
     },
+
+    // Event categories 2027: flag-off, cut-off, estimated finish and fees
+    kategori: [
+      { id: '3', km: '3KM', kat: 'Larian', t: 'Inclusive 3KM Run & Walk', flag: '7.30 pagi', cutoff: '1 jam 30 minit', tamat: '7.50 – 9.00 pagi', early: 'RM60', harga: 'RM65' },
+      { id: '5', km: '5KM', kat: 'Larian', t: 'Larian 5KM', flag: '7.20 pagi', cutoff: '1 jam 30 minit', tamat: '7.40 – 8.50 pagi', early: 'RM60', harga: 'RM65' },
+      { id: '10', km: '10KM', kat: 'Larian', t: 'Larian 10KM', flag: '7.10 pagi', cutoff: '2 jam', tamat: '7.55 – 9.10 pagi', early: 'RM60', harga: 'RM65' },
+      { id: '21', km: '21KM', kat: 'Half Marathon', t: 'Half Marathon 21KM', flag: '4.00 pagi', cutoff: '4 jam', tamat: '5.30 – 8.00 pagi', early: 'RM115', harga: 'RM120' },
+      { id: '35', km: '35KM', kat: 'Kayuhan', t: 'Kayuhan 35KM', flag: '7.00 pagi', cutoff: '2 jam', tamat: '8.00 – 9.00 pagi', early: 'RM70', harga: 'RM75' },
+    ],
 
     kit: [
       { img: A + 'kit-baju.jpg', t: 'Baju Acara', s: 'Lengan pendek, uniseks · saiz XS hingga 7XL' },
@@ -41,27 +54,20 @@
       { img: A + 'hadiah-4.jpg', t: 'Hadiah utama ×3: EV Motor Ezi TS1' },
     ],
 
-    harga: [
-      { kat: 'Kayuhan', jarak: '35KM', asal: 'RM70', early: 'RM60' },
-      { kat: 'Larian', jarak: '3KM · 6KM · 12KM', asal: 'RM60', early: 'RM50' },
-    ],
-
+    // Race day: flag-off times are 2027; the stage items after 8.30 follow the 2026 programme
     aturcara: [
+      ['4.00 pagi', 'Flag Off Half Marathon 21KM', 'flag'],
       ['6.30 pagi', 'Ketibaan Peserta', ''],
       ['6.45 pagi', 'Ketibaan Tetamu Jemputan', ''],
-      ['7.00 pagi', 'Flag Off Acara Larian dan Kayuhan', 'flag'],
+      ['7.00 pagi', 'Flag Off Kayuhan 35KM', 'flag'],
+      ['7.10 pagi', 'Flag Off Larian 10KM', 'flag'],
+      ['7.20 pagi', 'Flag Off Larian 5KM', 'flag'],
+      ['7.30 pagi', 'Flag Off Inclusive 3KM Run & Walk', 'flag'],
       ['8.30 pagi', 'Zumba', ''],
       ['9.00 pagi', 'Ucapan Aluan', 'Pengerusi Lembaga PERKESO'],
       ['9.30 pagi', 'Ucaptama', 'Menteri Sumber Manusia'],
       ['10.00 pagi', 'Sesi Cabutan Bertuah', ''],
       ['11.00 pagi', 'Program Tamat', ''],
-    ],
-
-    laluan: [
-      { id: '3', t: 'Fun Run 3KM', kat: A + 'kat-3km.jpg', map: A + 'laluan-3km.jpg' },
-      { id: '6', t: 'Fun Run 6KM', kat: A + 'kat-6km.jpg', map: A + 'laluan-6km.jpg' },
-      { id: '12', t: 'Fun Run 12KM', kat: A + 'kat-12km.jpg', map: A + 'laluan-12km.jpg' },
-      { id: '35', t: 'Fun Ride 35KM', kat: A + 'kat-35km.jpg', map: A + 'laluan-35km.jpg' },
     ],
 
     galeri: { total: 679, thumb: (i) => LIVE + 'assets/gallerythumb/galeri' + i + '.jpg', full: (i) => LIVE + 'assets/gallery/galeri' + i + '.jpg' },
@@ -162,6 +168,21 @@
   .rr-tabs button{border:0;background:none;padding:6px 2px 10px;cursor:pointer;font-family:var(--rr-head,inherit);font-size:20px;color:var(--rr-muted);position:relative}
   .rr-tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;background:var(--rr-a);transform:scaleX(0);transition:transform .25s;transform-origin:left}
   .rr-tabs button.on{color:var(--rr-ink)}.rr-tabs button.on::after{transform:scaleX(1)}
+  .rr-race{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,64px);align-items:center;padding:10px 0 6px}
+  .rr-race .rr-km{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-decoration:none;min-width:3.2ch}
+  .rr-race .rr-num{font-family:var(--rr-head,inherit);font-size:clamp(72px,9vw,150px);line-height:.9;color:var(--rr-a);transition:transform .2s}
+  .rr-race .rr-go{font-weight:700;font-size:15px;color:var(--rr-ink);border-bottom:2px solid var(--rr-a);padding-bottom:2px}
+  .rr-race .rr-km:hover .rr-num{transform:translateY(-4px)}
+  .rr-race .rr-km:hover .rr-go{color:var(--rr-a)}
+  .rr-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-top:2px solid var(--rr-line)}
+  .rr-stats div{padding:16px 18px 4px 0}
+  .rr-stats dt{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--rr-muted)}
+  .rr-stats dt .rr-ico{width:18px;height:18px;color:var(--rr-b)}
+  .rr-stats dd{margin:6px 0 0;font-family:var(--rr-head,inherit);font-size:clamp(20px,1.8vw,26px);color:var(--rr-ink)}
+  .rr-race .rr-muted{font-size:14px;margin:16px 0 0}
+  .rr-extra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--rr-line);color:var(--rr-ink)}
+  .rr-extra .rr-ico{color:var(--rr-b)}
+  .rr-extra a{color:var(--rr-b);font-weight:700;margin-left:auto}
   .rr-route{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(18px,3vw,40px);align-items:start}
   .rr-route .rr-kat{border-radius:var(--rr-radius,18px);overflow:hidden;aspect-ratio:3/2}
   .rr-route .rr-kat img{width:100%;height:100%;object-fit:cover}
@@ -204,7 +225,7 @@
   .rr-gm .rr-grid{overflow:auto;padding:16px clamp(16px,3vw,40px) 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
   .rr-gm .rr-grid img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;cursor:zoom-in;background:#E8F0EA}
   @media(max-width:1000px){
-    .rr-info,.rr-info-item,.rr-prize,.rr-route,.rr-contact{grid-template-columns:1fr}
+    .rr-info,.rr-info-item,.rr-prize,.rr-route,.rr-contact,.rr-race,.rr-stats{grid-template-columns:1fr}
     .rr-kit{grid-template-columns:repeat(2,1fr)}
     .rr-tier{grid-template-columns:1fr;gap:12px}
     .rr-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:none}
@@ -255,13 +276,15 @@
       const block = (k, title, icon, lbl) => {
         const d = RR.info[k];
         return `<div><h3 class="rr-tag">${ico(icon)}${title}</h3><div class="rr-info-item"><dl>
-          <div><dt>${ico('cal')}Tarikh</dt><dd>${d.tarikh} <span class="rr-ex">contoh</span></dd></div>
+          <div><dt>${ico('cal')}Tarikh</dt><dd>${d.tarikh}</dd></div>
           <div><dt>${ico('clock')}Masa</dt><dd>${d.masa}</dd></div>
           <div><dt>${ico('pin')}Lokasi</dt><dd>${d.lokasi}</dd></div>
           <div><a class="rr-btn ghost" href="${d.link}" target="_blank" rel="noopener">${ico('pin')}${lbl}</a></div>
         </dl><iframe loading="lazy" title="Peta ${title}" referrerpolicy="no-referrer-when-downgrade" src="${d.map}"></iframe></div></div>`;
       };
-      el.innerHTML = `<div class="rr-info">${block('flag', 'Waktu Flag-off', 'flag', 'Buka peta')}${block('kit', 'Pengambilan Kit', 'bag', 'Buka peta')}</div>`;
+      const hx = RR.info.hexagon;
+      el.innerHTML = `<div class="rr-info">${block('flag', 'Waktu Flag-off', 'flag', 'Buka peta')}${block('kit', 'Pengambilan Kit', 'bag', 'Buka peta')}</div>
+        <p class="rr-extra">${ico('medal')}<span><b>Hexagon Challenge</b> · ${hx.tarikh} · ${hx.lokasi}</span><a href="${hx.link}" target="_blank" rel="noopener">Buka peta</a></p>`;
     },
 
     kit(el) {
@@ -284,10 +307,10 @@
     },
 
     harga(el) {
-      el.innerHTML = `<table class="rr-price"><thead><tr><th>Kategori</th><th>Jarak</th><th>Harga Asal</th><th>Harga Early Bird</th></tr></thead>
-        <tbody>${RR.harga.map((h) => `<tr><td>${h.kat}</td><td>${h.jarak}</td><td>${h.asal}</td><td class="eb">${h.early}</td></tr>`).join('')}</tbody></table>
+      el.innerHTML = `<table class="rr-price"><thead><tr><th>Kategori</th><th>Jarak</th><th>Early Bird</th><th>Harga Sebenar</th></tr></thead>
+        <tbody>${RR.kategori.map((h) => `<tr><td>${h.kat}</td><td>${h.id === '3' ? 'Inclusive 3KM Run &amp; Walk' : h.km}</td><td class="eb">${h.early}</td><td>${h.harga}</td></tr>`).join('')}</tbody></table>
         <div class="rr-notes">
-          <p>${ico('gift')}<span>Daftar 10 penyertaan, dapat <b>1 percuma</b>. Promosi ini tidak termasuk dalam tawaran Early Bird.</span></p>
+          <p>${ico('gift')}<span>Kadar Early Bird terhad kepada <b>5,000 penyertaan terawal</b>.</span></p>
           <p>${ico('cal')}<span>Tawaran kadar Early Bird sah untuk pendaftaran individu atau berkumpulan.</span></p>
           <p>${ico('card')}<span>Bayaran buat masa ini hanya melalui <b>kad debit atau kad kredit</b>. Bayaran melalui FPX tidak dapat dilakukan buat sementara waktu.</span></p>
         </div>
@@ -299,16 +322,21 @@
     },
 
     laluan(el) {
-      el.innerHTML = `<div class="rr-tabs" role="tablist">${RR.laluan.map((r, i) => `<button class="${i ? '' : 'on'}" data-i="${i}" role="tab">${r.id}KM</button>`).join('')}</div>
-        <div class="rr-route"><div><div class="rr-kat"><img alt=""></div><p>Tekan peta untuk paparan penuh. Laluan 2027 akan dikemas kini selepas disahkan.</p></div><div class="rr-map"><img alt="Peta laluan"></div></div>`;
+      // No 2027 route maps yet: each tab shows the category's timing instead.
+      el.innerHTML = `<div class="rr-tabs" role="tablist">${RR.kategori.map((r, i) => `<button class="${i ? '' : 'on'}" data-i="${i}" role="tab">${r.km}</button>`).join('')}</div>
+        <div class="rr-race"><a class="rr-km" href="${RR.daftar}" target="_blank" rel="noopener"><span class="rr-num"></span><span class="rr-go"></span></a><div><h3 class="rr-h3"></h3>
+          <dl class="rr-stats"><div><dt>${ico('flag')}Flag-off</dt><dd data-k="flag"></dd></div><div><dt>${ico('clock')}Had masa (cut-off)</dt><dd data-k="cutoff"></dd></div><div><dt>${ico('medal')}Anggaran tamat</dt><dd data-k="tamat"></dd></div></dl>
+          <p class="rr-muted">Peta laluan setiap kategori akan dikongsi selepas disahkan.</p></div></div>`;
       const set = (i) => {
-        const r = RR.laluan[i];
-        el.querySelector('.rr-kat img').src = r.kat; el.querySelector('.rr-kat img').alt = r.t;
-        el.querySelector('.rr-map img').src = r.map; el.querySelector('.rr-map img').alt = 'Peta laluan ' + r.t;
+        const r = RR.kategori[i];
+        el.querySelector('.rr-num').textContent = r.km;
+        el.querySelector('.rr-go').textContent = `Daftar ${r.km} →`;
+        el.querySelector('.rr-km').setAttribute('aria-label', `Daftar ${r.t}`);
+        el.querySelector('.rr-race h3').textContent = r.t;
+        el.querySelectorAll('.rr-stats dd').forEach((d) => (d.textContent = r[d.dataset.k]));
         el.querySelectorAll('.rr-tabs button').forEach((b) => b.classList.toggle('on', +b.dataset.i === i));
       };
       el.querySelectorAll('.rr-tabs button').forEach((b) => b.onclick = () => set(+b.dataset.i));
-      el.querySelector('.rr-map').onclick = () => lightbox(RR.laluan.map((r) => r.map), RR.laluan.findIndex((r) => el.querySelector('.rr-map img').src.endsWith(r.map)));
       set(0);
     },
 

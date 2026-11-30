@@ -52,8 +52,8 @@ h1{font-size:clamp(60px,9.5vw,132px);margin:14px 0;text-shadow:0 2px 30px rgba(2
 .ticker span{display:inline-block;animation:run 24s linear infinite}@keyframes run{to{transform:translateX(-50%)}}
 
 section{padding:80px 0}.h2{font-size:clamp(40px,6vw,72px);margin:0 0 26px}.h2 em{font-style:normal;color:var(--green)}
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cats.c4{grid-template-columns:repeat(4,1fr)}.c4 .cat .km{font-size:80px}
-@media(max-width:1100px){.cats.c4{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.cats.c4{grid-template-columns:1fr}}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cats.c4{grid-template-columns:repeat(4,1fr)}.cats.c4.c5{grid-template-columns:repeat(5,1fr)}.c4 .cat .km{font-size:80px}
+@media(max-width:1300px){.cats.c4.c5{grid-template-columns:repeat(3,1fr)}}@media(max-width:1100px){.cats.c4,.cats.c4.c5{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.cats.c4,.cats.c4.c5{grid-template-columns:1fr}}
 .cat{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 14px 34px rgba(14,42,58,.07);transition:transform .2s}
 .cat:hover{transform:translateY(-6px)}
 .cat .km{font-family:Anton,Impact,sans-serif;font-size:96px;line-height:.9;color:transparent;-webkit-text-stroke:2.5px var(--green)}
@@ -202,6 +202,8 @@ footer .logo2{height:70px;background:#fff;border-radius:14px;padding:8px;margin-
 .cats.c4 .cat:nth-child(2){--lane:linear-gradient(160deg,#6DB33F,#2E9E6B)}
 .cats.c4 .cat:nth-child(3){--lane:linear-gradient(160deg,#22A39A,#0B86B5)}
 .cats.c4 .cat:nth-child(4){--lane:linear-gradient(160deg,#0098DA,#1C7FD1)}
+.cats.c4 .cat:nth-child(5){--lane:linear-gradient(160deg,#1C7FD1,#2F6FC4)}
+.cats.c5 .cat .km{font-size:92px}
 .cats.c4 .cat .km{font-size:104px;color:#fff;-webkit-text-stroke:0;opacity:.95;letter-spacing:-1px}
 .cats.c4 .cat h3{margin:10px 0 4px;font-size:22px}
 .cats.c4 .cat p{color:rgba(255,255,255,.85);flex:1}
@@ -405,14 +407,14 @@ header.scrolled .brand img{height:46px}
   .fan img{border-width:5px}
 }
 /* ===== schedule v2: race-track timeline ===== */
-.days{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:40px;align-items:start}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;align-items:start}.days .map{grid-column:1/-1}
 .day{display:grid;grid-template-columns:60px 1fr;gap:18px}
 .day .ic{width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--green);box-shadow:0 10px 24px rgba(14,42,58,.08)}
 .day:nth-child(2) .ic{color:var(--blue)}
 .day .ic svg{width:28px;height:28px}
 .day h3{margin:2px 0 2px;font-size:15px;color:var(--muted);font-weight:700}
 .day .when2{font-family:Anton,Impact,sans-serif;font-size:34px;line-height:1.1;color:var(--ink)}
-.day:nth-child(1) .when2{color:#3E8E28}.day:nth-child(2) .when2{color:var(--blue)}
+.day:nth-child(1) .when2{color:#3E8E28}.day:nth-child(2) .when2{color:#1FA39A}.day:nth-child(3) .when2{color:var(--blue)}.day:nth-child(2) .ic{color:#1FA39A}.day:nth-child(3) .ic{color:var(--blue)}
 .day p{margin:6px 0 14px;color:#3E566A}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .mini{display:inline-flex;align-items:center;gap:6px;border:0;background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:700 13px Inter,Segoe UI,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(14,42,58,.07);transition:transform .2s,color .2s}
@@ -430,7 +432,7 @@ header.scrolled .brand img{height:46px}
 .stop .node svg{width:22px;height:22px}
 .stop:hover .node{transform:scale(1.15)}
 .stop.fo .node{background:var(--cc);color:#fff}
-.c3{--cc:#8DC63F}.c6{--cc:#4DAE5A}.c12{--cc:#1FA39A}.c35{--cc:#0098DA}
+.c3{--cc:#8DC63F}.c5{--cc:#6DB33F}.c10{--cc:#1FA39A}.c21{--cc:#2F6FC4}.c35{--cc:#0098DA}
 .stop .txt{margin-top:16px}
 .stop b{display:block;font-size:15px;color:var(--ink)}
 .stop .txt > span:not(.chip){display:block;font-size:13px;color:var(--muted);margin-top:2px}
@@ -598,7 +600,7 @@ section{padding:clamp(64px,6.5vw,100px) 0}
 #esg{padding-top:clamp(40px,4vw,70px)}
 @media(max-width:600px){.facts-row{flex-direction:column;align-items:flex-start;gap:6px}.pill + .pill{margin-left:0;padding-left:0;border-left:0}}
 /* ===== shared 2026 content inside A6 ===== */
-.harga-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(24px,4vw,60px);align-items:center;margin-top:56px;padding-top:44px;border-top:1px solid var(--line)}
+.harga-row{display:grid;grid-template-columns:minmax(0,900px);gap:clamp(24px,4vw,60px);align-items:center;margin-top:56px;padding-top:44px;border-top:1px solid var(--line)}
 .harga-row img{width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px rgba(14,42,58,.12);cursor:zoom-in}
 #kit .rr-kit figcaption b,.rr-cap,.rr-tabs button,.rr-price td:first-child{letter-spacing:.3px}
 #kit.stage{padding-bottom:clamp(64px,6.5vw,100px)}
@@ -700,7 +702,7 @@ html{scroll-padding-top:84px}
 .flag.one .when{font-size:13px;margin-top:10px}
 </style></head><body>
 <header><div class="w nav"><a href="#" class="brand tiltbox"><img class="tilt" src="logo_runride.png" alt="PERKESO Run &amp; Ride"></a>
-<nav id="menu"><a href="#tentang">Tentang</a><a href="#esg">ESG</a><a href="#kategori">Kategori</a><a href="#kit">Hak Peserta</a><a href="#aturcara">Aturcara</a><a href="#laluan">Laluan</a><a href="#galeri">Galeri</a><a href="#penaja">Penaja</a><a href="#faq">FAQ</a><a href="#hubungi-sec">Hubungi</a></nav>
+<nav id="menu"><a href="#tentang">Tentang</a><a href="#esg">ESG</a><a href="#kategori">Kategori</a><a href="#kit">Hak Peserta</a><a href="#aturcara">Aturcara</a><a href="#laluan">Had Masa</a><a href="#galeri">Galeri</a><a href="#penaja">Penaja</a><a href="#faq">FAQ</a><a href="#hubungi-sec">Hubungi</a></nav>
 <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
 <div class="hright"><span class="soon"><b id="hdays">--</b> hari lagi</span><a class="btn go" href="#kategori">Daftar →</a></div></div></header>
 
@@ -711,14 +713,15 @@ html{scroll-padding-top:84px}
   </div>
   <button class="sound" id="sound" aria-label="Bunyi video"><svg viewBox="0 0 24 24" fill="none" stroke="#0E2A3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="#0E2A3A"/><path id="waves" d="M16 9l5 6M21 9l-5 6"/></svg></button>
   <div class="w"><div class="hero-text">
-    <div class="facts-row"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><b>Ahad, 16 Mei 2027</b></span><a class="pill" href="#aturcara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Dataran Wawasan, Putrajaya</b></a></div>
+    <div class="facts-row"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><b>Ahad, 18 April 2027</b></span><a class="pill" href="#aturcara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Dataran Wawasan, Putrajaya</b></a></div>
     <h1 class="hero-logo"><span class="tiltbox floaty"><img class="tilt" src="logo_runride.png" alt="PERKESO Run &amp; Ride 2027"></span></h1>
     <div class="flag one">
       <div class="top">
         <div class="tabs" role="tablist">
           <button class="on" data-cat="3k" role="tab">3KM</button>
-          <button data-cat="6k" role="tab">6KM</button>
-          <button data-cat="12k" role="tab">12KM</button>
+          <button data-cat="5k" role="tab">5KM</button>
+          <button data-cat="10k" role="tab">10KM</button>
+          <button data-cat="21k" role="tab">21KM</button>
           <button data-cat="35k" role="tab">35KM</button>
         </div>
       </div>
@@ -738,7 +741,7 @@ html{scroll-padding-top:84px}
   <div class="nums">
     <div><b>2015</b><span>Edisi pertama</span></div>
     <div><b>3,000 <i>→</i> 10,000</b><span>Peserta, dari 2015 ke 2025</span></div>
-    <div><b>4</b><span>Kategori: 3KM, 6KM, 12KM dan kayuhan 35KM</span></div>
+    <div><b>5</b><span>Kategori: Half Marathon 21KM, larian 10KM dan 5KM, Inclusive 3KM serta kayuhan 35KM</span></div>
   </div>
 </div></section>
 
@@ -776,54 +779,64 @@ html{scroll-padding-top:84px}
 </div></section>
 
 <section id="kategori"><div class="w"><h2 class="disp h2">Pilih <em>cabaran</em> anda</h2>
-<div class="cats c4">
-<div class="cat"><div class="km">3K</div><h3>Larian Keluarga</h3><p>Santai · keluarga, kanak-kanak &amp; OKU</p><a class="btn go" href="https://sers.perkeso.gov.my/RR2026" target="_blank" rel="noopener">Daftar →</a></div>
-<div class="cat"><div class="km">6K</div><h3>Larian Santai</h3><p>Sesuai untuk pelari baharu</p><a class="btn go" href="https://sers.perkeso.gov.my/RR2026" target="_blank" rel="noopener">Daftar →</a></div>
-<div class="cat hot"><div class="km">12K</div><h3>Larian Cabaran</h3><p>Untuk pelari yang biasa berlari jauh</p><a class="btn go" href="https://sers.perkeso.gov.my/RR2026" target="_blank" rel="noopener">Daftar →</a></div>
-<div class="cat"><div class="km">35K</div><h3>Kayuhan</h3><p>Basikal · topi keledar wajib</p><a class="btn go" href="https://sers.perkeso.gov.my/RR2026" target="_blank" rel="noopener">Daftar →</a></div>
+<div class="cats c4 c5">
+<div class="cat"><div class="km">3K</div><h3>Inclusive Run &amp; Walk</h3><p>Keluarga, kanak-kanak &amp; OKU · flag-off 7.30 pagi</p><a class="btn go" href="https://sers.perkeso.gov.my/RR2026" target="_blank" rel="noopener">Daftar →</a></div>
+<div class="cat"><div class="km">5K</div><h3>Larian 5KM</h3><p>Sesuai untuk pelari baharu · flag-off 7.20 pagi</p><a class="btn go" href="https://sers.perkeso.gov.my/RR2026" target="_blank" rel="noopener">Daftar →</a></div>
+<div class="cat"><div class="km">10K</div><h3>Larian 10KM</h3><p>Untuk pelari yang biasa berlari · flag-off 7.10 pagi</p><a class="btn go" href="https://sers.perkeso.gov.my/RR2026" target="_blank" rel="noopener">Daftar →</a></div>
+<div class="cat hot"><div class="km">21K</div><h3>Half Marathon</h3><p>Cabaran jarak jauh · flag-off 4.00 pagi</p><a class="btn go" href="https://sers.perkeso.gov.my/RR2026" target="_blank" rel="noopener">Daftar →</a></div>
+<div class="cat"><div class="km">35K</div><h3>Kayuhan</h3><p>Basikal · topi keledar wajib · flag-off 7.00 pagi</p><a class="btn go" href="https://sers.perkeso.gov.my/RR2026" target="_blank" rel="noopener">Daftar →</a></div>
 </div>
-<div class="harga-row"><div><h3 class="disp" style="font-size:clamp(28px,2.6vw,40px);margin:0 0 6px">Kategori <em style="font-style:normal;color:var(--green)">dan harga</em></h3><p style="color:var(--muted);margin:0 0 18px">Pendaftaran telah dibuka. Kadar 2026 ditunjukkan.</p><div id="rr-harga"></div></div><img id="katPoster" src="aset/kategori-harga-2026.jpg" alt="Poster Kategori dan Harga Run &amp; Ride 2026"></div></div></section>
+<div class="harga-row"><div><h3 class="disp" style="font-size:clamp(28px,2.6vw,40px);margin:0 0 6px">Kategori <em style="font-style:normal;color:var(--green)">dan harga</em></h3><p style="color:var(--muted);margin:0 0 18px">Kadar penyertaan Run &amp; Ride 2027.</p><div id="rr-harga"></div></div></div></div></section>
 
 <section id="kit" class="stage"><div class="w"><h2 class="disp h2">Hak <em>peserta</em></h2></div>
   <div class="w"><div id="rr-kit"></div></div>
 </section>
 
 <section id="aturcara" class="band"><div class="w"><h2 class="disp h2">Atur<em>cara</em></h2>
-<p class="lede">Aturcara hari acara berdasarkan Run &amp; Ride 2026. Tarikh 2027 ialah contoh. <a href="#" id="atPoster" style="color:var(--blue);font-weight:700">Lihat poster aturcara →</a></p>
+<p class="lede">Tarikh dan waktu flag-off 2027. Acara pentas berdasarkan aturcara Run &amp; Ride 2026. <a href="#" id="atPoster" style="color:var(--blue);font-weight:700">Lihat poster aturcara 2026 →</a></p>
 <div class="days">
   <div class="day">
     <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 016 0v2"/></svg></div>
     <div>
       <h3>Ambil kit</h3>
-      <div class="when2">13 – 15 Mei 2027</div>
-      <p>Khamis hingga Sabtu · 10.00 pagi – 5.00 petang<br>Ruang Legar, Tingkat 1, Menara PERKESO Putrajaya</p>
+      <div class="when2">15 – 17 April 2027</div>
+      <p>Khamis hingga Sabtu · 10.00 pagi – 4.00 petang<br>Aras 1, Menara PERKESO Putrajaya</p>
       <div class="acts"><button class="mini" data-ics="kit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Tambah ke kalendar</button><a class="mini" href="https://www.google.com/maps/search/?api=1&query=Menara+PERKESO+Putrajaya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Peta</a></div>
+    </div>
+  </div>
+  <div class="day">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/></svg></div>
+    <div>
+      <h3>Hexagon Challenge</h3>
+      <div class="when2">Sabtu, 17 April 2027</div>
+      <p>Sehari sebelum hari acara<br>Lobi Utama, Menara PERKESO Putrajaya</p>
+      <div class="acts"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=Menara+PERKESO+Putrajaya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Buka peta</a></div>
     </div>
   </div>
   <div class="day">
     <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></div>
     <div>
       <h3>Hari acara</h3>
-      <div class="when2">Ahad, 16 Mei 2027</div>
-      <p>Ketibaan peserta 6.30 pagi · Flag off 7.00 pagi<br>Dataran Wawasan, W.P. Putrajaya</p>
+      <div class="when2">Ahad, 18 April 2027</div>
+      <p>Flag off dari 4.00 pagi · acara pentas &amp; cabutan bertuah<br>Dataran Wawasan, W.P. Putrajaya</p>
       <div class="acts"><button class="mini" data-ics="race"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Tambah ke kalendar</button><a class="mini" href="https://www.google.com/maps/search/?api=1&query=Dataran+Wawasan+Putrajaya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Peta</a></div>
     </div>
   </div>
   <iframe class="map" loading="lazy" title="Peta Dataran Wawasan" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Dataran%20Wawasan%20Putrajaya&output=embed"></iframe>
 </div>
 <ol class="track"><i class="runner" aria-hidden="true"></i>
+    <li class="stop fo c21"><time>4.00</time><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></div><div class="txt"><span class="chip">21KM</span><b>Flag Off</b><span>Half Marathon 21KM</span></div></li>
     <li class="stop"><time>6.30</time><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 11a3 3 0 100-6M17.5 14.2c2.4.6 4 2.6 4 5.8"/></svg></div><div class="txt"><b>Ketibaan Peserta</b><span>Berkumpul di Dataran Wawasan</span></div></li>
     <li class="stop"><time>6.45</time><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.9z"/></svg></div><div class="txt"><b>Ketibaan Tetamu Jemputan</b></div></li>
-    <li class="stop fo c35"><time>7.00</time><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></div><div class="txt"><span class="chip">SEMUA</span><b>Flag Off</b><span>Larian dan kayuhan</span></div></li>
-    <li class="stop"><time>8.30</time><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><div class="txt"><b>Zumba</b><span>Sesi bersama di pentas utama</span></div></li>
-    <li class="stop"><time>9.00</time><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3M8 21h8"/></svg></div><div class="txt"><b>Ucapan Aluan</b><span>Pengerusi Lembaga PERKESO</span></div></li>
-    <li class="stop"><time>9.30</time><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3M8 21h8"/></svg></div><div class="txt"><b>Ucaptama</b><span>Menteri Sumber Manusia</span></div></li>
+    <li class="stop fo c35"><time>7.00</time><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></div><div class="txt"><span class="chip">35KM</span><b>Flag Off</b><span>Kayuhan 35KM</span></div></li>
+    <li class="stop fo c10"><time>7.10</time><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></div><div class="txt"><span class="chip">LARIAN</span><b>Flag Off Larian</b><span>10KM 7.10 · 5KM 7.20 · 3KM 7.30</span></div></li>
+    <li class="stop"><time>8.30</time><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3M8 21h8"/></svg></div><div class="txt"><b>Acara Pentas</b><span>Zumba, ucapan aluan &amp; ucaptama</span></div></li>
     <li class="stop"><time>10.00</time><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.2C7 7 12 7 12 7zM12 7c1.5-3 5-3.5 5-1.2C17 7 12 7 12 7z"/></svg></div><div class="txt"><b>Sesi Cabutan Bertuah</b><span>Hadiah utama diumumkan</span></div></li>
     <li class="stop"><time>11.00</time><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></div><div class="txt"><b>Program Tamat</b><span>Jumpa lagi tahun depan</span></div></li>
 </ol>
 </div></section>
 
-<section id="laluan"><div class="w"><h2 class="disp h2">Peta <em>laluan</em></h2>
+<section id="laluan"><div class="w"><h2 class="disp h2">Flag-off &amp; <em>had masa</em></h2>
 <div id="rr-laluan"></div>
 </div></section>
 
@@ -836,10 +849,10 @@ html{scroll-padding-top:84px}
 
 <section id="faq" style="padding-top:0"><div class="w faqwrap"><div class="faqhead"><h2 class="disp h2">Soalan <em>lazim</em></h2><p>Tak jumpa jawapan yang anda cari?</p><a class="btn out" href="mailto:runnride@perkeso.gov.my">Emel kami →</a></div>
 <div class="faq">
-  <details open><summary>Bila dan di mana acara ini?</summary><p>Ahad, 16 Mei 2027 di Dataran Wawasan, W.P. Putrajaya. Tarikh 2027 masih contoh dan akan disahkan.</p></details>
+  <details open><summary>Bila dan di mana acara ini?</summary><p>Ahad, 18 April 2027 di Dataran Wawasan, W.P. Putrajaya. Flag-off bermula 4.00 pagi (Half Marathon) dan akan disahkan.</p></details>
   <details><summary>Bagaimana cara mendaftar?</summary><p>Tekan <b>Daftar Sekarang</b> di laman ini. Pendaftaran dibuat melalui sistem pendaftaran PERKESO.</p></details>
   <details><summary>Boleh daftar secara berkumpulan?</summary><p>Boleh. Tawaran Early Bird sah untuk pendaftaran individu atau berkumpulan. Promosi "percuma 1 penyertaan bagi setiap 10 penyertaan berbayar" tidak termasuk dalam tawaran Early Bird.</p></details>
-  <details><summary>Bila dan di mana ambil kit?</summary><p>13 hingga 15 Mei 2027, 10.00 pagi hingga 5.00 petang, di Ruang Legar, Tingkat 1, Menara PERKESO Putrajaya. Tarikh masih contoh.</p></details>
+  <details><summary>Bila dan di mana ambil kit?</summary><p>15 hingga 17 April 2027, 10.00 pagi hingga 4.00 petang, di Aras 1, Menara PERKESO Putrajaya.</p></details>
   <details><summary>Adakah OKU dan kanak-kanak boleh menyertai?</summary><p>Boleh. Kategori 3KM sesuai untuk keluarga, kanak-kanak dan peserta OKU.</p></details>
   <details><summary>Apa yang perlu dibawa untuk kayuhan 35KM?</summary><p>Basikal dalam keadaan baik dan topi keledar.</p></details>
   <details><summary>Bolehkah yuran dipulangkan atau penyertaan dipindah?</summary><p>Sila rujuk <a href="#">Terma &amp; Syarat</a> untuk syarat penuh.</p></details>
@@ -860,23 +873,24 @@ html{scroll-padding-top:84px}
     <div><h4>Hubungi kami</h4><a href="tel:1300228000">1-300-22-8000</a><a href="mailto:runnride@perkeso.gov.my">runnride@perkeso.gov.my</a><a href="https://www.perkeso.gov.my" target="_blank" rel="noopener">www.perkeso.gov.my</a></div>
     <div><h4>Pautan</h4><a href="#kategori">Kategori</a><a href="#aturcara">Aturcara</a><a href="#faq">Soalan lazim</a><a href="#">Terma &amp; Syarat</a></div>
   </div>
-  <div class="fine">© 2027 PERKESO · Design A (mockup) · tarikh, masa &amp; laluan contoh · gambar barangan dari Run &amp; Ride 2026</div>
+  <div class="fine">© 2027 PERKESO · Design A (mockup) · peta laluan 2027 belum disahkan · gambar barangan dari Run &amp; Ride 2026</div>
 </div></footer>
 <div class="sticky"><a class="btn go" href="#kategori">Daftar Sekarang →</a></div>
 
 <script src="aset/kandungan.js"></script>
 <script>
-// ---------- Flag-off per category (example times) ----------
+// ---------- Flag-off per category (2027 programme) ----------
 const flagOff = {
-  '3k':  { label: '3KM Larian Keluarga', at: '2027-05-16T07:00:00+08:00', time: '7.00 pagi' },
-  '6k':  { label: '6KM Larian Santai',   at: '2027-05-16T07:00:00+08:00', time: '7.00 pagi' },
-  '12k': { label: '12KM Larian Cabaran', at: '2027-05-16T07:00:00+08:00', time: '7.00 pagi' },
-  '35k': { label: '35KM Kayuhan',        at: '2027-05-16T07:00:00+08:00', time: '7.00 pagi' },
+  '3k':  { label: 'Inclusive 3KM Run &amp; Walk', at: '2027-04-18T07:30:00+08:00', time: '7.30 pagi' },
+  '5k':  { label: '5KM Larian',          at: '2027-04-18T07:20:00+08:00', time: '7.20 pagi' },
+  '10k': { label: '10KM Larian',         at: '2027-04-18T07:10:00+08:00', time: '7.10 pagi' },
+  '21k': { label: '21KM Half Marathon',  at: '2027-04-18T04:00:00+08:00', time: '4.00 pagi' },
+  '35k': { label: '35KM Kayuhan',        at: '2027-04-18T07:00:00+08:00', time: '7.00 pagi' },
 };
 let current = '3k'; // lowest category by default
 function showWhen() {
   const f = flagOff[current];
-  document.getElementById('when').innerHTML = `${f.label} · Ahad, 16 Mei 2027, <b>${f.time}</b> <span class="ex">contoh</span>`;
+  document.getElementById('when').innerHTML = `${f.label} · Ahad, 18 April 2027, <b>${f.time}</b>`;
 }
 // A flip card: the old number folds down from the top while the new one drops in below.
 function setFlip(card, value) {
@@ -955,8 +969,8 @@ if ('IntersectionObserver' in window) {
 
 // ---------- "Tambah ke kalendar": builds a small .ics file on the spot ----------
 const icsEvents = {
-  kit:  { title: 'Ambil kit Run & Ride 2027', start: '20270513T020000Z', end: '20270515T090000Z', where: 'Ruang Legar, Tingkat 1, Menara PERKESO Putrajaya' },
-  race: { title: 'PERKESO Run & Ride 2027', start: '20270515T223000Z', end: '20270516T030000Z', where: 'Dataran Wawasan, W.P. Putrajaya' },
+  kit:  { title: 'Ambil kit Run & Ride 2027', start: '20270415T020000Z', end: '20270417T080000Z', where: 'Aras 1, Menara PERKESO Putrajaya' },
+  race: { title: 'PERKESO Run & Ride 2027', start: '20270417T200000Z', end: '20270418T030000Z', where: 'Dataran Wawasan, W.P. Putrajaya' },
 };
 document.querySelectorAll('[data-ics]').forEach((b) => b.addEventListener('click', () => {
   const e = icsEvents[b.dataset.ics];
@@ -1007,7 +1021,7 @@ const spy = () => {
 addEventListener('scroll', spy, { passive: true }); spy();
 
 // ---------- "N hari lagi" beside the Daftar button ----------
-const eventDay = new Date('2027-05-16T06:30:00+08:00');
+const eventDay = new Date('2027-04-18T04:00:00+08:00');
 document.getElementById('hdays').textContent = Math.max(0, Math.ceil((eventDay - Date.now()) / 864e5));
 
 // ---------- Shared 2026 content (aset/kandungan.js) ----------
@@ -1017,7 +1031,6 @@ RR.render.laluan(document.getElementById('rr-laluan'));
 RR.render.galeri(document.getElementById('rr-galeri'), ['d2/g425.jpg', 'd2/g117.jpg', 'd2/g445.jpg', 'd2/g421.jpg', 'd2/g481.jpg', 'd2/g349.jpg']);
 RR.render.penaja(document.getElementById('rr-penaja'));
 RR.render.hubungi(document.getElementById('rr-hubungi'));
-document.getElementById('katPoster').onclick = (e) => RR.lightbox([e.target.src], 0);
 document.getElementById('atPoster').onclick = (e) => { e.preventDefault(); RR.lightbox(['aset/aturcara-2026.jpg'], 0); };
 </script>
 </body></html>
