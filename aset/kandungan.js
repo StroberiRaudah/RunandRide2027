@@ -145,11 +145,12 @@
   .rr-prize .rr-cap{font-family:var(--rr-head,inherit);font-size:clamp(22px,2.2vw,32px);line-height:1.15;color:var(--rr-ink);margin:0 0 6px}
   .rr-prize .rr-count{font-weight:700;color:var(--rr-muted);min-width:46px;text-align:center}
   /* prices */
-  .rr-price{width:100%;border-collapse:collapse;font-size:15px}
-  .rr-price th{text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--rr-muted);padding:10px 14px;border-bottom:2px solid var(--rr-line)}
+  .rr-price{width:100%;border-collapse:collapse;font-size:17px}
+  .rr-price th{text-align:left;font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--rr-ink);padding:10px 14px;border-bottom:2px solid var(--rr-line)}
   .rr-price td{padding:16px 14px;border-bottom:1px solid var(--rr-line);font-weight:600;color:var(--rr-ink)}
-  .rr-price td:first-child{font-family:var(--rr-head,inherit);font-size:18px}
-  .rr-price .eb{color:var(--rr-a);font-family:var(--rr-head,inherit);font-size:20px}
+  .rr-price td:first-child{font-family:var(--rr-head,inherit);font-size:19px}
+  .rr-price td:last-child{font-size:19px;font-weight:700}
+  .rr-price .eb{color:color-mix(in srgb,var(--rr-a) 72%,#000);font-family:Inter,Segoe UI,Arial,sans-serif;font-size:21px;font-weight:800}
   .rr-notes{display:grid;gap:10px;margin:18px 0 22px;font-size:14px;color:var(--rr-muted)}
   .rr-notes p{margin:0;display:flex;gap:10px;align-items:flex-start}
   .rr-notes .rr-ico{width:18px;height:18px;color:var(--rr-b);margin-top:2px}
@@ -168,9 +169,14 @@
   .rr-tabs button{border:0;background:none;padding:6px 2px 10px;cursor:pointer;font-family:var(--rr-head,inherit);font-size:20px;color:var(--rr-muted);position:relative}
   .rr-tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;background:var(--rr-a);transform:scaleX(0);transition:transform .25s;transform-origin:left}
   .rr-tabs button.on{color:var(--rr-ink)}.rr-tabs button.on::after{transform:scaleX(1)}
-  .rr-race{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,64px);align-items:center;padding:10px 0 6px}
+  .rr-race{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start;padding:10px 0 6px}
+  .rr-race .rr-h3{margin:22px 0 0}
+  .rr-race .rr-map{aspect-ratio:4/3;border-radius:var(--rr-radius,18px);overflow:hidden;cursor:zoom-in;box-shadow:0 14px 30px rgba(14,42,74,.1);background:#F3F6F3}
+  .rr-race .rr-stats{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:clamp(16px,2vw,32px)}
+  .rr-race .rr-stats dd{white-space:nowrap;font-size:clamp(18px,1.4vw,22px)}
+  .rr-race .rr-map img{display:block;width:100%;height:100%;object-fit:cover}
   .rr-race .rr-km{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-decoration:none;min-width:3.2ch}
-  .rr-race .rr-num{font-family:var(--rr-head,inherit);font-size:clamp(72px,9vw,150px);line-height:.9;color:var(--rr-a);transition:transform .2s}
+  .rr-race .rr-num{font-family:var(--rr-head,inherit);font-size:clamp(52px,5.5vw,92px);line-height:.9;color:var(--rr-a);transition:transform .2s}
   .rr-race .rr-go{font-weight:700;font-size:15px;color:var(--rr-ink);border-bottom:2px solid var(--rr-a);padding-bottom:2px}
   .rr-race .rr-km:hover .rr-num{transform:translateY(-4px)}
   .rr-race .rr-km:hover .rr-go{color:var(--rr-a)}
@@ -226,6 +232,7 @@
   .rr-gm .rr-grid img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;cursor:zoom-in;background:#E8F0EA}
   @media(max-width:1000px){
     .rr-info,.rr-info-item,.rr-prize,.rr-route,.rr-contact,.rr-race,.rr-stats{grid-template-columns:1fr}
+    .rr-race .rr-stats{grid-template-columns:1fr}.rr-race .rr-map{order:2}
     .rr-kit{grid-template-columns:repeat(2,1fr)}
     .rr-tier{grid-template-columns:1fr;gap:12px}
     .rr-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:none}
@@ -267,6 +274,33 @@
     lb.querySelector('.rr-dl').style.display = lbList.length > 1 ? '' : 'none';
   }
   RR.lightbox = lightbox;
+
+  // ---------- dummy route map (placeholder until the real 2027 maps arrive) ----------
+  function dummyMap(r, i) {
+    const R = 90 + i * 42, cx = 400, cy = 300;
+    const pts = [[0, 1], [50, .8], [110, 1.1], [170, .9], [230, 1.05], [290, .85], [340, 1]]
+      .map(([a, k]) => { const t = a * Math.PI / 180; return [(cx + Math.cos(t) * R * 1.3 * k).toFixed(0), (cy + Math.sin(t) * R * .9 * k).toFixed(0)]; });
+    const route = 'M' + pts.map((p) => p.join(' ')).join(' L') + ' Z';
+    const [sx, sy] = pts[0];
+    let streets = '';
+    for (let x = 40; x < 800; x += 95) streets += `<path d="M${x} 0 L${x + 40} 600"/>`;
+    for (let y = 30; y < 600; y += 85) streets += `<path d="M0 ${y} L800 ${y - 25}"/>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+      <rect width="800" height="600" fill="#F1F5EE"/>
+      <path d="M-20 470 C 160 400, 260 560, 430 500 S 690 380, 820 430" fill="none" stroke="#CFE6F5" stroke-width="58"/>
+      <rect x="560" y="60" width="170" height="120" rx="18" fill="#DDEFD4"/><rect x="70" y="80" width="130" height="150" rx="18" fill="#DDEFD4"/>
+      <g stroke="#FFFFFF" stroke-width="9" fill="none">${streets}</g>
+      <path d="${route}" fill="none" stroke="#6DB33F" stroke-width="12" stroke-linejoin="round" opacity=".35"/>
+      <path d="${route}" fill="none" stroke="#0098DA" stroke-width="6" stroke-linejoin="round" stroke-dasharray="16 10"/>
+      <circle cx="${sx}" cy="${sy}" r="17" fill="#6DB33F" stroke="#fff" stroke-width="5"/>
+      <text x="${+sx + 26}" y="${+sy + 6}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#0E2A3A">MULA / TAMAT</text>
+      <rect x="24" y="24" width="250" height="54" rx="10" fill="#fff"/>
+      <text x="44" y="59" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#0E2A3A">Peta laluan ${r.km}</text>
+      <rect x="586" y="540" width="190" height="38" rx="8" fill="#fff" opacity=".92"/>
+      <text x="681" y="565" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#5A7186">GAMBAR CONTOH</text>
+    </svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
 
   // ---------- renderers ----------
   const $ = (sel) => document.querySelector(sel);
@@ -322,13 +356,18 @@
     },
 
     laluan(el) {
-      // No 2027 route maps yet: each tab shows the category's timing instead.
+      // 2027 route maps are not ready: each category shows a dummy map (dummyMap) until PERKESO sends the real ones.
+      // To use a real map later, add `map: A + 'laluan-21km.jpg'` to that category in RR.kategori.
       el.innerHTML = `<div class="rr-tabs" role="tablist">${RR.kategori.map((r, i) => `<button class="${i ? '' : 'on'}" data-i="${i}" role="tab">${r.km}</button>`).join('')}</div>
-        <div class="rr-race"><a class="rr-km" href="${RR.daftar}" target="_blank" rel="noopener"><span class="rr-num"></span><span class="rr-go"></span></a><div><h3 class="rr-h3"></h3>
-          <dl class="rr-stats"><div><dt>${ico('flag')}Flag-off</dt><dd data-k="flag"></dd></div><div><dt>${ico('clock')}Had masa (cut-off)</dt><dd data-k="cutoff"></dd></div><div><dt>${ico('medal')}Anggaran tamat</dt><dd data-k="tamat"></dd></div></dl>
-          <p class="rr-muted">Peta laluan setiap kategori akan dikongsi selepas disahkan.</p></div></div>`;
+        <div class="rr-race"><div class="rr-side"><a class="rr-km" href="${RR.daftar}" target="_blank" rel="noopener"><span class="rr-num"></span><span class="rr-go"></span></a><h3 class="rr-h3"></h3>
+          <dl class="rr-stats"><div><dt>${ico('flag')}Flag-off</dt><dd data-k="flag"></dd></div><div><dt>${ico('clock')}Had masa (cut-off)</dt><dd data-k="cutoff"></dd></div><div><dt>${ico('medal')}Anggaran tamat</dt><dd data-k="tamat"></dd></div></dl></div>
+          <div class="rr-map"><img alt="Peta laluan"></div></div>`;
+      const mapOf = (r, i) => r.map || dummyMap(r, i);
       const set = (i) => {
         const r = RR.kategori[i];
+        el.querySelector('.rr-map img').src = mapOf(r, i);
+        el.querySelector('.rr-map img').alt = 'Peta laluan ' + r.t;
+        el.querySelector('.rr-map').onclick = () => lightbox(RR.kategori.map(mapOf), i);
         el.querySelector('.rr-num').textContent = r.km;
         el.querySelector('.rr-go').textContent = `Daftar ${r.km} →`;
         el.querySelector('.rr-km').setAttribute('aria-label', `Daftar ${r.t}`);
