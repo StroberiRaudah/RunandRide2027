@@ -169,10 +169,12 @@
   .rr-tabs button{border:0;background:none;padding:6px 2px 10px;cursor:pointer;font-family:var(--rr-head,inherit);font-size:20px;color:var(--rr-muted);position:relative}
   .rr-tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;background:var(--rr-a);transform:scaleX(0);transition:transform .25s;transform-origin:left}
   .rr-tabs button.on{color:var(--rr-ink)}.rr-tabs button.on::after{transform:scaleX(1)}
-  .rr-race{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start;padding:10px 0 6px}
+  .rr-race{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:10px 0 6px}
   .rr-race .rr-h3{margin:22px 0 0}
-  .rr-race .rr-map{aspect-ratio:4/3;border-radius:var(--rr-radius,18px);overflow:hidden;cursor:zoom-in;box-shadow:0 14px 30px rgba(14,42,74,.1);background:#F3F6F3}
-  .rr-race .rr-stats{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:clamp(16px,2vw,32px)}
+  .rr-race .rr-map{aspect-ratio:16/9;border-radius:var(--rr-radius,18px);overflow:hidden;cursor:zoom-in;box-shadow:0 14px 30px rgba(14,42,74,.1);background:#F3F6F3}
+  .rr-race .rr-stats{grid-template-columns:1fr}
+  .rr-race .rr-stats div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--rr-line)}
+  .rr-race .rr-stats dd{margin:0}
   .rr-race .rr-stats dd{white-space:nowrap;font-size:clamp(18px,1.4vw,22px)}
   .rr-race .rr-map img{display:block;width:100%;height:100%;object-fit:cover}
   .rr-race .rr-km{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-decoration:none;min-width:3.2ch}
@@ -277,18 +279,18 @@
 
   // ---------- dummy route map (placeholder until the real 2027 maps arrive) ----------
   function dummyMap(r, i) {
-    const R = 90 + i * 42, cx = 400, cy = 300;
+    const R = 70 + i * 28, cx = 400, cy = 225;
     const pts = [[0, 1], [50, .8], [110, 1.1], [170, .9], [230, 1.05], [290, .85], [340, 1]]
       .map(([a, k]) => { const t = a * Math.PI / 180; return [(cx + Math.cos(t) * R * 1.3 * k).toFixed(0), (cy + Math.sin(t) * R * .9 * k).toFixed(0)]; });
     const route = 'M' + pts.map((p) => p.join(' ')).join(' L') + ' Z';
     const [sx, sy] = pts[0];
     let streets = '';
-    for (let x = 40; x < 800; x += 95) streets += `<path d="M${x} 0 L${x + 40} 600"/>`;
-    for (let y = 30; y < 600; y += 85) streets += `<path d="M0 ${y} L800 ${y - 25}"/>`;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-      <rect width="800" height="600" fill="#F1F5EE"/>
-      <path d="M-20 470 C 160 400, 260 560, 430 500 S 690 380, 820 430" fill="none" stroke="#CFE6F5" stroke-width="58"/>
-      <rect x="560" y="60" width="170" height="120" rx="18" fill="#DDEFD4"/><rect x="70" y="80" width="130" height="150" rx="18" fill="#DDEFD4"/>
+    for (let x = 40; x < 800; x += 95) streets += `<path d="M${x} 0 L${x + 40} 450"/>`;
+    for (let y = 30; y < 450; y += 85) streets += `<path d="M0 ${y} L800 ${y - 25}"/>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+      <rect width="800" height="450" fill="#F1F5EE"/>
+      <path d="M-20 380 C 160 320, 260 440, 430 390 S 690 300, 820 340" fill="none" stroke="#CFE6F5" stroke-width="58"/>
+      <rect x="570" y="40" width="160" height="100" rx="18" fill="#DDEFD4"/><rect x="60" y="110" width="120" height="120" rx="18" fill="#DDEFD4"/>
       <g stroke="#FFFFFF" stroke-width="9" fill="none">${streets}</g>
       <path d="${route}" fill="none" stroke="#6DB33F" stroke-width="12" stroke-linejoin="round" opacity=".35"/>
       <path d="${route}" fill="none" stroke="#0098DA" stroke-width="6" stroke-linejoin="round" stroke-dasharray="16 10"/>
@@ -296,8 +298,8 @@
       <text x="${+sx + 26}" y="${+sy + 6}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#0E2A3A">MULA / TAMAT</text>
       <rect x="24" y="24" width="250" height="54" rx="10" fill="#fff"/>
       <text x="44" y="59" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#0E2A3A">Peta laluan ${r.km}</text>
-      <rect x="586" y="540" width="190" height="38" rx="8" fill="#fff" opacity=".92"/>
-      <text x="681" y="565" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#5A7186">GAMBAR CONTOH</text>
+      <rect x="586" y="392" width="190" height="38" rx="8" fill="#fff" opacity=".92"/>
+      <text x="681" y="417" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#5A7186">GAMBAR CONTOH</text>
     </svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
