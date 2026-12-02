@@ -56,18 +56,14 @@
 
     // Race day: flag-off times are 2027; the stage items after 8.30 follow the 2026 programme
     aturcara: [
-      ['4.00 pagi', 'Flag Off Half Marathon 21KM', 'flag'],
-      ['6.30 pagi', 'Ketibaan Peserta', ''],
-      ['6.45 pagi', 'Ketibaan Tetamu Jemputan', ''],
-      ['7.00 pagi', 'Flag Off Kayuhan 35KM', 'flag'],
-      ['7.10 pagi', 'Flag Off Larian 10KM', 'flag'],
-      ['7.20 pagi', 'Flag Off Larian 5KM', 'flag'],
-      ['7.30 pagi', 'Flag Off Inclusive 3KM Run & Walk', 'flag'],
-      ['8.30 pagi', 'Zumba', ''],
-      ['9.00 pagi', 'Ucapan Aluan', 'Pengerusi Lembaga PERKESO'],
-      ['9.30 pagi', 'Ucaptama', 'Menteri Sumber Manusia'],
-      ['10.00 pagi', 'Sesi Cabutan Bertuah', ''],
-      ['11.00 pagi', 'Program Tamat', ''],
+      ['4.00', 'Flag off 21KM', 'Half marathon', true],
+      ['6.30', 'Ketibaan peserta', '', false],
+      ['6.45', 'Ketibaan tetamu', '', false],
+      ['7.00', 'Flag off 35KM', 'Kayuhan', true],
+      ['7.10', 'Flag off larian', '10KM 7.10 · 5KM 7.20 · 3KM 7.30', true],
+      ['8.30', 'Acara pentas', '', false],
+      ['10.00', 'Cabutan bertuah', '', false],
+      ['11.00', 'Tamat', '', false],
     ],
 
     galeri: { total: 679, thumb: (i) => LIVE + 'assets/gallerythumb/galeri' + i + '.jpg', full: (i) => LIVE + 'assets/gallery/galeri' + i + '.jpg' },
@@ -173,6 +169,37 @@
   .rr-sched time{text-align:right;font-family:var(--rr-head,inherit);font-size:17px;color:var(--rr-ink);padding-top:2px}
   .rr-sched b{display:block;color:var(--rr-ink);font-size:16px}
   .rr-sched span{font-size:14px;color:var(--rr-muted)}
+  /* dates + timeline (shared) */
+  .rr-dates{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .rr-dt{padding:20px 22px;border-radius:var(--rr-radius,18px);background:rgba(255,255,255,.75);border:1px solid var(--rr-line)}
+  .rr-dt-d{font-family:var(--rr-head,inherit);font-size:clamp(24px,2.2vw,30px);line-height:1.1;color:var(--rr-ink)}
+  .rr-dt b{display:block;margin:4px 0 0;font-size:16px;color:var(--rr-a)}
+  .rr-dt p{margin:8px 0 12px;font-size:15px;line-height:1.5;color:var(--rr-muted)}
+  .rr-dt a{font-weight:700;font-size:14px;color:var(--rr-b);text-decoration:none}
+  .rr-dt a:hover{text-decoration:underline}
+  .rr-dt.main{background:linear-gradient(135deg,var(--rr-b),var(--rr-a));border-color:transparent;box-shadow:0 16px 34px rgba(14,42,74,.18)}
+  .rr-dt.main .rr-dt-d,.rr-dt.main b,.rr-dt.main a{color:#fff}
+  .rr-dt.main p{color:rgba(255,255,255,.92)}
+  .rr-tl{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);position:relative}
+  .rr-tl::before{content:"";position:absolute;left:0;right:0;top:52px;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--rr-a),var(--rr-b))}
+  .rr-tl li{text-align:center;padding:0 6px;position:relative}
+  .rr-tl time{display:block;height:34px;font-family:var(--rr-head,inherit);font-size:24px;color:var(--rr-ink)}
+  .rr-tl i{display:block;width:18px;height:18px;margin:8px auto 0;border-radius:50%;background:#fff;border:4px solid var(--rr-a);position:relative}
+  .rr-tl li.fo i{width:24px;height:24px;margin-top:5px;background:var(--rr-b);border-color:#fff;box-shadow:0 4px 10px rgba(14,42,74,.2)}
+  .rr-tl b{display:block;margin-top:12px;font-size:15px;color:var(--rr-ink)}
+  .rr-tl span{display:block;font-size:13px;color:var(--rr-muted);margin-top:2px}
+  .rr-tl-note{margin:22px 0 0;font-size:14px;color:var(--rr-muted)}
+  .rr-tl-note a{color:var(--rr-b);font-weight:700}
+  @media(max-width:900px){
+    .rr-dates{grid-template-columns:1fr}.rr-dt.main{order:-1}
+    .rr-tl{grid-template-columns:1fr;gap:4px}
+    .rr-tl::before{left:20px;right:auto;top:0;bottom:0;width:6px;height:auto;background:linear-gradient(180deg,var(--rr-a),var(--rr-b))}
+    .rr-tl li{display:grid;grid-template-columns:46px 64px 1fr;align-items:center;text-align:left;padding:6px 0}
+    .rr-tl time{grid-column:2;grid-row:1;height:auto;font-size:21px}
+    .rr-tl i,.rr-tl li.fo i{grid-column:1;grid-row:1;margin:0 0 0 14px}
+    .rr-tl li.fo i{margin-left:11px}
+    .rr-tl div{grid-column:3}.rr-tl b{margin:0}
+  }
   /* routes */
   .rr-tabs{display:flex;gap:clamp(14px,2vw,26px);border-bottom:2px solid var(--rr-line);margin-bottom:24px}
   .rr-tabs button{border:0;background:none;padding:6px 2px 10px;cursor:pointer;font-family:var(--rr-head,inherit);font-size:20px;color:var(--rr-muted);position:relative}
@@ -325,18 +352,8 @@
 
   RR.render = {
     info(el) {
-      const block = (k, title, icon, lbl) => {
-        const d = RR.info[k];
-        return `<div><h3 class="rr-tag">${ico(icon)}${title}</h3><div class="rr-info-item"><dl>
-          <div><dt>${ico('cal')}Tarikh</dt><dd>${d.tarikh}</dd></div>
-          <div><dt>${ico('clock')}Masa</dt><dd>${d.masa}</dd></div>
-          <div><dt>${ico('pin')}Lokasi</dt><dd>${d.lokasi}</dd></div>
-          <div><a class="rr-btn ghost" href="${d.link}" target="_blank" rel="noopener">${ico('pin')}${lbl}</a></div>
-        </dl><iframe loading="lazy" title="Peta ${title}" referrerpolicy="no-referrer-when-downgrade" src="${d.map}"></iframe></div></div>`;
-      };
-      const hx = RR.info.hexagon;
-      el.innerHTML = `<div class="rr-info">${block('flag', 'Waktu Flag-off', 'flag', 'Buka peta')}${block('kit', 'Pengambilan Kit', 'bag', 'Buka peta')}</div>
-        <p class="rr-extra">${ico('medal')}<span><b>Hexagon Challenge</b> · ${hx.tarikh} · ${hx.lokasi}</span><a href="${hx.link}" target="_blank" rel="noopener">Buka peta</a></p>`;
+      const box = (cls, date, title, time, place, link) => `<div class="rr-dt${cls}"><div class="rr-dt-d">${date}</div><b>${title}</b><p>${time}<br>${place}</p><a href="${link}" target="_blank" rel="noopener">Peta →</a></div>`;
+      el.innerHTML = `<div class="rr-dates">${box('', '15 – 17 April', 'Ambil kit', '10.00 pagi – 4.00 petang', 'Aras 1, Menara PERKESO Putrajaya', RR.info.kit.link)}${box('', '17 April', 'Hexagon Challenge', 'Masa akan dimaklumkan', 'Lobi Utama, Menara PERKESO Putrajaya', RR.info.hexagon.link)}${box(' main', '18 April', 'Hari acara', 'Flag off dari 4.00 pagi', 'Dataran Wawasan, Putrajaya', RR.info.flag.link)}</div>`;
     },
 
     kit(el) {
@@ -391,7 +408,9 @@
     },
 
     aturcara(el) {
-      el.innerHTML = `<ol class="rr-sched">${RR.aturcara.map(([t, a, s]) => `<li class="${s === 'flag' ? 'hl' : ''}"><time>${t}</time><div><b>${a}</b>${s && s !== 'flag' ? `<span>${s}</span>` : ''}</div></li>`).join('')}</ol>`;
+      el.innerHTML = `<ol class="rr-tl">${RR.aturcara.map(([t, a, s, f]) => `<li class="${f ? 'fo' : ''}"><time>${t}</time><i></i><div><b>${a}</b>${s ? `<span>${s}</span>` : ''}</div></li>`).join('')}</ol>
+        <p class="rr-tl-note">Acara pentas berdasarkan aturcara 2026. <a href="#">Lihat poster 2026 →</a></p>`;
+      el.querySelector('.rr-tl-note a').onclick = (e) => { e.preventDefault(); lightbox([A + 'aturcara-2026.jpg'], 0); };
     },
 
     laluan(el) {
