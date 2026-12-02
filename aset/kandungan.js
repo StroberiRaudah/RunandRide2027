@@ -47,11 +47,11 @@
       ['shirt', 'Baju'], ['medal', 'Medal'], ['food', 'Sarapan'], ['cert', 'E-Sijil'], ['shield', 'Insurans'], ['gift', 'Cabutan Bertuah'],
     ],
     hadiah: [
-      { img: A + 'cabutan.jpg', t: 'Pelbagai hadiah cabutan bertuah menanti anda!' },
-      { img: A + 'hadiah-1.jpg', t: 'Pelbagai hadiah utama menanti anda!' },
-      { img: A + 'hadiah-2.jpg', t: 'Hadiah utama: Proton Saga 1.5 AT' },
-      { img: A + 'hadiah-3.jpg', t: 'Hadiah utama: Yamaha Ego Gear' },
-      { img: A + 'hadiah-4.jpg', t: 'Hadiah utama ×3: EV Motor Ezi TS1' },
+      { img: A + 'hadiah-1.jpg', n: 'Pelbagai hadiah utama', g: 'Kereta, motosikal dan EV motor', t: 'Pelbagai hadiah utama menanti anda!' },
+      { img: A + 'cabutan.jpg', n: 'Hadiah cabutan bertuah', g: 'Pelbagai hadiah menarik untuk peserta', t: 'Pelbagai hadiah cabutan bertuah menanti anda!' },
+      { img: A + 'hadiah-2.jpg', n: 'Proton Saga 1.5 AT', g: 'Hadiah utama', t: 'Hadiah utama: Proton Saga 1.5 AT' },
+      { img: A + 'hadiah-3.jpg', n: 'Yamaha Ego Gear', g: 'Hadiah utama', t: 'Hadiah utama: Yamaha Ego Gear' },
+      { img: A + 'hadiah-4.jpg', n: 'EV Motor Ezi TS1', g: 'Hadiah utama · 3 unit', t: 'Hadiah utama ×3: EV Motor Ezi TS1' },
     ],
 
     // Race day: flag-off times are 2027; the stage items after 8.30 follow the 2026 programme
@@ -136,14 +136,23 @@
   .rr-incl > b{font-family:var(--rr-head,inherit);color:var(--rr-ink);margin-right:6px}
   .rr-incl span{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--rr-ink)}
   .rr-incl .rr-ico{width:28px;height:28px;color:var(--rr-a)}
-  .rr-prize{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px);align-items:center;margin-top:44px}
-  .rr-prize .rr-stage{position:relative;aspect-ratio:1932/2415;max-height:620px;border-radius:var(--rr-radius,18px);overflow:hidden;box-shadow:0 18px 40px rgba(14,42,74,.14);background:#EEF5F0}
-  .rr-prize .rr-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
-  .rr-prize .rr-stage img.on{opacity:1}
-  .rr-prize .rr-ctrl{display:flex;align-items:center;gap:12px;margin-top:20px}
-  .rr-prize .rr-ctrl button{width:44px;height:44px;border-radius:12px;border:0;background:#fff;box-shadow:0 4px 12px rgba(14,42,74,.1);cursor:pointer;display:grid;place-items:center;color:var(--rr-ink)}
-  .rr-prize .rr-cap{font-family:var(--rr-head,inherit);font-size:clamp(22px,2.2vw,32px);line-height:1.15;color:var(--rr-ink);margin:0 0 6px}
-  .rr-prize .rr-count{font-weight:700;color:var(--rr-muted);min-width:46px;text-align:center}
+  .rr-prize{margin-top:48px;text-align:center}
+  .rr-prize .rr-muted{max-width:620px;margin:0 auto}
+  .rr-cf{--w:min(380px,62vw);--h:calc(var(--w) * 1.25);position:relative;height:calc(var(--h) + 50px);margin:26px auto 0;overflow:hidden;touch-action:pan-y;user-select:none}
+  .rr-cf-item{position:absolute;left:50%;top:34px;width:var(--w);height:var(--h);margin:0;border-radius:var(--rr-radius,18px);overflow:hidden;background:#EEF5F0;box-shadow:0 18px 40px rgba(14,42,74,.16);cursor:pointer;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s,filter .55s;opacity:0;transform:translateX(-50%) scale(.6);pointer-events:none}
+  .rr-cf-item img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .rr-cf-item[data-pos="c"]{opacity:1;z-index:3;transform:translateX(-50%) translateY(-24px) scale(1);pointer-events:auto;cursor:zoom-in}
+  .rr-cf-item[data-pos="l"],.rr-cf-item[data-pos="r"]{opacity:1;z-index:2;filter:saturate(.75) brightness(.97);pointer-events:auto}
+  .rr-cf-item[data-pos="l"]{transform:translateX(calc(-50% - var(--w) * .78)) scale(.78)}
+  .rr-cf-item[data-pos="r"]{transform:translateX(calc(-50% + var(--w) * .78)) scale(.78)}
+  .rr-cf-nav{position:absolute;top:50%;z-index:4;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 16px rgba(14,42,74,.16);cursor:pointer;display:grid;place-items:center;color:var(--rr-ink)}
+  .rr-cf-nav.p{left:calc(50% - var(--w) * 1.25)}.rr-cf-nav.n{right:calc(50% - var(--w) * 1.25)}
+  .rr-cf-cap{margin:4px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .rr-cf-cap.in{animation:rrCapIn .5s cubic-bezier(.2,.8,.2,1)}
+  @keyframes rrCapIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .rr-cf-cap b{font-family:var(--rr-head,inherit);font-size:clamp(26px,2.6vw,38px);line-height:1.1;color:var(--rr-ink)}
+  .rr-cf-cap span{font:700 14px Inter,Segoe UI,Arial,sans-serif;color:color-mix(in srgb,var(--rr-a) 75%,#000);white-space:pre}
+  @media(max-width:700px){.rr-cf-nav.p{left:4px}.rr-cf-nav.n{right:4px}}
   /* prices */
   .rr-price{width:100%;border-collapse:collapse;font-size:17px}
   .rr-price th{text-align:left;font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--rr-ink);padding:10px 14px;border-bottom:2px solid var(--rr-line)}
@@ -177,11 +186,13 @@
   .rr-race .rr-stats dd{margin:0}
   .rr-race .rr-stats dd{white-space:nowrap;font-size:clamp(18px,1.4vw,22px)}
   .rr-race .rr-map img{display:block;width:100%;height:100%;object-fit:cover}
+  .rr-race .rr-map.rr-dummy{cursor:default}
+  .rr-race .rr-map.rr-dummy img{pointer-events:none;user-select:none;-webkit-user-drag:none}
   .rr-race .rr-km{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-decoration:none;min-width:3.2ch}
   .rr-race .rr-num{font-family:var(--rr-head,inherit);font-size:clamp(52px,5.5vw,92px);line-height:.9;color:var(--rr-a);transition:transform .2s}
-  .rr-race .rr-go{font-weight:700;font-size:15px;color:var(--rr-ink);border-bottom:2px solid var(--rr-a);padding-bottom:2px}
   .rr-race .rr-km:hover .rr-num{transform:translateY(-4px)}
-  .rr-race .rr-km:hover .rr-go{color:var(--rr-a)}
+  .rr-race .rr-km{align-self:flex-start;cursor:pointer}
+  .rr-race .rr-km:hover .rr-num{color:color-mix(in srgb,var(--rr-a) 75%,#000)}
   .rr-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-top:2px solid var(--rr-line)}
   .rr-stats div{padding:16px 18px 4px 0}
   .rr-stats dt{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--rr-muted)}
@@ -300,6 +311,11 @@
       <text x="44" y="59" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#0E2A3A">Peta laluan ${r.km}</text>
       <rect x="586" y="392" width="190" height="38" rx="8" fill="#fff" opacity=".92"/>
       <text x="681" y="417" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#5A7186">GAMBAR CONTOH</text>
+      <g transform="rotate(-18 400 225)" font-family="Inter,Segoe UI,Arial,sans-serif" font-weight="800" fill="#0E2A3A" opacity=".12" text-anchor="middle">
+        <text x="400" y="150" font-size="34">CONTOH · BUKAN LALUAN SEBENAR</text>
+        <text x="400" y="250" font-size="34">CONTOH · BUKAN LALUAN SEBENAR</text>
+        <text x="400" y="350" font-size="34">CONTOH · BUKAN LALUAN SEBENAR</text>
+      </g>
     </svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
@@ -327,18 +343,39 @@
       el.innerHTML = `<div class="rr-kit">${RR.kit.map((k, i) => `<figure data-i="${i}"><div class="rr-img"><img src="${k.img}" alt="${k.t}" loading="lazy"></div><figcaption><b>${k.t}</b><span>${k.s}</span></figcaption></figure>`).join('')}</div>
         <div class="rr-incl"><b>Termasuk</b>${RR.termasuk.map(([i, t]) => `<span>${ico(i)}${t}</span>`).join('')}</div>
         <div class="rr-prize">
-          <div><p class="rr-cap"></p><p class="rr-muted">Setiap peserta layak menyertai cabutan bertuah pada hari acara. Gambar sekadar ilustrasi.</p>
-            <div class="rr-ctrl"><button class="p" aria-label="Sebelum">${ico('left')}</button><span class="rr-count"></span><button class="n" aria-label="Seterusnya">${ico('right')}</button></div></div>
-          <div class="rr-stage">${RR.hadiah.map((h, i) => `<img src="${h.img}" alt="${h.t}" loading="lazy" data-i="${i}">`).join('')}</div>
+          <h3 class="rr-h3">Cabutan bertuah</h3>
+          <div class="rr-cf">
+            ${RR.hadiah.map((h, i) => `<figure class="rr-cf-item" data-i="${i}"><img src="${h.img}" alt="${h.t}" loading="lazy" draggable="false"></figure>`).join('')}
+            <button class="rr-cf-nav p" aria-label="Sebelum">${ico('left')}</button><button class="rr-cf-nav n" aria-label="Seterusnya">${ico('right')}</button>
+          </div>
+          <p class="rr-cf-cap"><b></b><span></span></p>
         </div>`;
       const kitImgs = RR.kit.map((k) => k.img);
       el.querySelectorAll('.rr-kit figure').forEach((f) => f.onclick = () => lightbox(kitImgs, +f.dataset.i));
-      let p = 0; const imgs = el.querySelectorAll('.rr-stage img');
-      const go = (i) => { p = (i + imgs.length) % imgs.length; imgs.forEach((im, k) => im.classList.toggle('on', k === p)); el.querySelector('.rr-cap').textContent = RR.hadiah[p].t; el.querySelector('.rr-count').textContent = (p + 1) + ' / ' + imgs.length; };
-      el.querySelector('.p').onclick = () => { go(p - 1); restart(); };
-      el.querySelector('.n').onclick = () => { go(p + 1); restart(); };
-      el.querySelector('.rr-stage').onclick = () => lightbox(RR.hadiah.map((h) => h.img), p);
-      let t; const restart = () => { clearInterval(t); t = setInterval(() => go(p + 1), 4500); };
+      const cards = [...el.querySelectorAll('.rr-cf-item')], n = cards.length;
+      let p = 0, t;
+      const go = (i) => {
+        p = (i + n) % n;
+        cards.forEach((c, k) => {
+          let d = k - p; if (d > n / 2) d -= n; if (d < -n / 2) d += n;   // -1 left, 0 centre, +1 right
+          c.dataset.pos = d === 0 ? 'c' : d === -1 ? 'l' : d === 1 ? 'r' : 'x';
+        });
+        const cap = el.querySelector('.rr-cf-cap');
+        cap.querySelector('b').textContent = RR.hadiah[p].n;
+        cap.querySelector('span').textContent = RR.hadiah[p].g + '  ·  ' + (p + 1) + ' / ' + n;
+        cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
+      };
+      const restart = () => { clearInterval(t); t = setInterval(() => go(p + 1), 5000); };
+      cards.forEach((c) => c.onclick = () => {
+        const i = +c.dataset.i;
+        if (i === p) lightbox(RR.hadiah.map((h) => h.img), p); else { go(i); restart(); }
+      });
+      el.querySelector('.rr-cf-nav.p').onclick = () => { go(p - 1); restart(); };
+      el.querySelector('.rr-cf-nav.n').onclick = () => { go(p + 1); restart(); };
+      const cf = el.querySelector('.rr-cf'); let x0 = null;
+      cf.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+      cf.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { go(dx < 0 ? p + 1 : p - 1); restart(); } });
+      cf.addEventListener('mouseenter', () => clearInterval(t)); cf.addEventListener('mouseleave', restart);
       go(0); restart();
     },
 
@@ -361,7 +398,7 @@
       // 2027 route maps are not ready: each category shows a dummy map (dummyMap) until PERKESO sends the real ones.
       // To use a real map later, add `map: A + 'laluan-21km.jpg'` to that category in RR.kategori.
       el.innerHTML = `<div class="rr-tabs" role="tablist">${RR.kategori.map((r, i) => `<button class="${i ? '' : 'on'}" data-i="${i}" role="tab">${r.km}</button>`).join('')}</div>
-        <div class="rr-race"><div class="rr-side"><a class="rr-km" href="${RR.daftar}" target="_blank" rel="noopener"><span class="rr-num"></span><span class="rr-go"></span></a><h3 class="rr-h3"></h3>
+        <div class="rr-race"><div class="rr-side"><a class="rr-km" href="${RR.daftar}" target="_blank" rel="noopener"><span class="rr-num"></span></a><h3 class="rr-h3"></h3>
           <dl class="rr-stats"><div><dt>${ico('flag')}Flag-off</dt><dd data-k="flag"></dd></div><div><dt>${ico('clock')}Had masa (cut-off)</dt><dd data-k="cutoff"></dd></div><div><dt>${ico('medal')}Anggaran tamat</dt><dd data-k="tamat"></dd></div></dl></div>
           <div class="rr-map"><img alt="Peta laluan"></div></div>`;
       const mapOf = (r, i) => r.map || dummyMap(r, i);
@@ -369,10 +406,15 @@
         const r = RR.kategori[i];
         el.querySelector('.rr-map img').src = mapOf(r, i);
         el.querySelector('.rr-map img').alt = 'Peta laluan ' + r.t;
-        el.querySelector('.rr-map').onclick = () => lightbox(RR.kategori.map(mapOf), i);
+        const box = el.querySelector('.rr-map'), img = box.querySelector('img');
+        const real = RR.kategori.filter((k) => k.map);
+        box.classList.toggle('rr-dummy', !r.map);
+        box.onclick = r.map ? () => lightbox(real.map((k) => k.map), real.indexOf(r)) : null;
+        img.draggable = !!r.map;
+        img.oncontextmenu = r.map ? null : (e) => e.preventDefault();
         el.querySelector('.rr-num').textContent = r.km;
-        el.querySelector('.rr-go').textContent = `Daftar ${r.km} →`;
         el.querySelector('.rr-km').setAttribute('aria-label', `Daftar ${r.t}`);
+        el.querySelector('.rr-km').title = `Daftar ${r.t}`;
         el.querySelector('.rr-race h3').textContent = r.t;
         el.querySelectorAll('.rr-stats dd').forEach((d) => (d.textContent = r[d.dataset.k]));
         el.querySelectorAll('.rr-tabs button').forEach((b) => b.classList.toggle('on', +b.dataset.i === i));
